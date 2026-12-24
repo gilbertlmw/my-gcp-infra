@@ -2,16 +2,24 @@ name: Terraform Deploy to GCP
 
 on:
   push:
-    branches:
-      - main
-      - feature/*
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        type: choice
+        default: dev
+        options:
+          - dev
+          - staging
+          - prod
 
 jobs:
   terraform:
     name: Terraform Plan and Apply (Dev)
     runs-on: ubuntu-latest
-    environment: dev
+    environment: ${{ inputs.environment || 'dev' }}
 
     defaults:
       run:
